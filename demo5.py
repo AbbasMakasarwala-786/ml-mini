@@ -1,9 +1,10 @@
-<<<<<<< HEAD
 import pandas as pd
 import streamlit as st
 from sklearn.preprocessing import LabelEncoder
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score,precision_score,recall_score
+from sklearn.ensemble import RandomForestClassifier
 
 #Step 1
 #Loading the dataset:
@@ -12,15 +13,17 @@ df= pd.read_csv("dataset1.csv")
 
 #Step 2
 #Data preproccessing
+assert "Stream" in df.columns, f"Stream column missing! Columns are: {df.columns.tolist()}"
+
 
 le=LabelEncoder()
-stream=le.fit_transform(df['Stream'])
-df["Stream"]=stream
+df["Stream"] = le.fit_transform(df["Stream"])
+
 x=df.pop("Stream")
 df.insert(2,"Stream",x)
 
 
-x=le.fit_transform(df["Gender"])
+x=le.fit_transform(df["Gender"].tolist())
 df.drop("Gender",axis=1,inplace=True)
 df.insert(1,"Gender",x)
 
@@ -28,10 +31,15 @@ df.insert(1,"Gender",x)
 #Building our model
 
 x_train,x_test,y_train,y_test=train_test_split(df[['Age','Gender','Stream','Internships','CGPA','HistoryOfBacklogs']],df.PlacedOrNot,test_size=0.2)
-model=LogisticRegression()
-model.fit(x_train,y_train)
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_model.fit(x_train, y_train)
 
-y_pred=model.predict(x_test)
+y_pred=rf_model.predict(x_test)
+print(accuracy_score(y_test,y_pred))
+print(precision_score(y_test,y_pred))
+print(recall_score(y_test,y_pred))
+
+
 
 def fun():
 	st.header("Placement Prediction Project")
@@ -42,10 +50,12 @@ def fun():
 	interns = st.number_input("Internships:")
 	cgpa=st.number_input("CGPA:")
 	back=st.number_input("Enter HistoryOfBacklogs: ")
+
 	if gen == "Male":
-	    gen=1
+		gen=1
 	else: 
 		gen=0
+
 	if Stream == "CSE":
 		Stream = 1
 	elif Stream == "IT":
@@ -60,7 +70,7 @@ def fun():
 	li = [age,gen,Stream,interns,cgpa,back]
 	x=st.button("SUBMIT")
 	if x: 
-		output = model.predict([li])
+		output = rf_model.predict([li])
 		if output == 1:
 			st.success("Yes, You got selected!")
 		else:

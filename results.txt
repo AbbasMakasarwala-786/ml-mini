@@ -1,0 +1,64 @@
+1) for model Neural nets/ multi layer perceptron
+clf = MLPClassifier(solver='adam', alpha=1e-5,
+                    hidden_layer_sizes=(10,5), random_state=42,n_iter_no_change = 20)
+
+
+
+
+Accuracy 0.8198653198653199
+precison 0.946360153256705
+recall_score 0.7264705882352941
+f1_score 0.8219633943427621
+confusion matrix:
+[[240  14]
+ [ 93 247]]
+classification report:
+              precision    recall  f1-score   support
+
+           0       0.72      0.94      0.82       254
+           1       0.95      0.73      0.82       340
+
+    accuracy                           0.82       594
+   macro avg       0.83      0.84      0.82       594
+weighted avg       0.85      0.82      0.82       594
+
+
+2) using the Random forest model
+
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+Accuracy 0.8585858585858586
+precison 0.8904109589041096
+recall_score 0.8333333333333334
+f1_score 0.8609271523178808
+confusion matrix:
+[[250  32]
+ [ 52 260]]
+classification report:
+              precision    recall  f1-score   support
+
+           0       0.83      0.89      0.86       282
+           1       0.89      0.83      0.86       312
+
+    accuracy                           0.86       594
+   macro avg       0.86      0.86      0.86       594
+weighted avg       0.86      0.86      0.86       594
+
+3) using logistic Regression
+model=LogisticRegression(random_state=42)
+
+Accuracy 0.7626262626262627
+precison 0.7705882352941177
+recall_score 0.8061538461538461
+f1_score 0.7879699248120301
+confusion matrix:
+[[191  78]
+ [ 63 262]]
+classification report:
+              precision    recall  f1-score   support
+
+           0       0.75      0.71      0.73       269
+           1       0.77      0.81      0.79       325
+
+    accuracy                           0.76       594
+   macro avg       0.76      0.76      0.76       594
+weighted avg       0.76      0.76      0.76       594
