@@ -8,6 +8,14 @@ Prediction: Once the model is trained, you can input the relevant features of a 
 
 Web interface powered by Streamlit: The project provides a user-friendly web interface using Streamlit. It allows you to easily input the required data and obtain predictions in real-time, without requiring any programming knowledge.
 
+# How to run the streamlit UI:
+ - pip install uv
+ - uv venv
+ - .venv\Scripts\activate
+ - uv pip install -r requirements.txt
+ - streamlit run demo5.py
+
+
 ## Requirements
 Make sure you have the following dependencies installed:
 

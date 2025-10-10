@@ -44,12 +44,12 @@ print(recall_score(y_test,y_pred))
 def fun():
 	st.header("Placement Prediction Project")
 	st.info("Enter all the details properly")
-	age = st.number_input("Enter your age: ")
+	age = st.number_input("Enter your age: ", min_value=0, value=0, step=1)
 	gen = st.radio("Enter your Gender: ",["Male","Female"])
 	Stream = st.radio("Enter your Stream",["CSE","IT","CIVIL","MECHANICAL","OTHERS"])
-	interns = st.number_input("Internships:")
+	interns = st.number_input("Internships:", min_value=0, value=0, step=1)
 	cgpa=st.number_input("CGPA:")
-	back=st.number_input("Enter HistoryOfBacklogs: ")
+	back=st.number_input("Enter History of Backlogs: ",min_value=0, value=0, step=1)
 
 	if gen == "Male":
 		gen=1
